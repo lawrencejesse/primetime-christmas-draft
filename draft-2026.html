@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2026 Christmas Colt Draft | Prime Time Rodeos</title>
+    <link rel="stylesheet" href="draft-2026.css">
+    <script defer src="colts-2026.js"></script>
+    <script defer src="draft-2026.js"></script>
+    <script defer src="night.js"></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <img src="attached_assets/prime-time-logo.webp" alt="Prime Time Rodeos">
+            <div>
+                <p class="edition">Christmas 2026</p>
+                <h1>Christmas Colt Draft</h1>
+                <p>Nine foals. One pick each. Who’s your favourite?</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section id="night" hidden>
+            <div class="section-heading">
+                <h2>Draft night</h2>
+                <button class="button outline" id="host">Commissioner</button>
+            </div>
+            <p role="status" id="notice"></p>
+            <div id="board"></div>
+        </section>
+        <section aria-labelledby="roster-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="roster-title">Meet the 600s</h2>
+                    <p>Open a pedigree to see the family tree, or select a few foals to compare.</p>
+                </div>
+                <button type="button" class="button primary" id="open-compare" aria-haspopup="dialog" disabled>
+                    Compare picks
+                </button>
+            </div>
+            <p class="visually-hidden" id="compare-status" role="status"></p>
+            <div class="roster" id="roster"></div>
+            <noscript>Enable JavaScript to see the colt cards and pedigrees.</noscript>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <p>Prime Time Rodeos · Kennedy, Saskatchewan</p>
+        <a href="2025.html">2025 draft recap</a>
+    </footer>
+
+    <dialog id="pedigree-dialog" aria-labelledby="pedigree-title">
+        <div class="dialog-heading">
+            <div>
+                <h2 id="pedigree-title"></h2>
+                <p id="pedigree-summary"></p>
+            </div>
+            <form method="dialog"><button class="button outline" autofocus>Close</button></form>
+        </div>
+        <div id="pedigree-content"></div>
+        <p class="chart-note">Scroll across for all four generations. Dashes mark gaps in the Kintraks records.</p>
+    </dialog>
+
+    <dialog id="compare-dialog" aria-labelledby="compare-title">
+        <div class="dialog-heading">
+            <h2 id="compare-title">Compare your picks</h2>
+            <form method="dialog"><button class="button outline" autofocus>Close</button></form>
+        </div>
+        <div id="compare-content"></div>
+    </dialog>
+
+    <template id="foal-card">
+        <article class="foal">
+            <div class="card-heading">
+                <h3 data-brand></h3>
+                <span data-sex></span>
+            </div>
+            <div class="card-content">
+                <dl class="parents">
+                    <div><dt>Sire <span>(dad)</span></dt><dd data-sire></dd></div>
+                    <div><dt>Dam <span>(mom)</span></dt><dd data-dam></dd></div>
+                </dl>
+                <p class="family-note" data-note></p>
+                <p class="bio" data-bio hidden></p>
+                <div class="card-actions">
+                    <button type="button" class="button primary" data-pedigree aria-haspopup="dialog">Pedigree</button>
+                    <button type="button" class="button outline" data-select aria-pressed="false">Compare</button>
+                </div>
+            </div>
+        </article>
+    </template>
+</body>
+</html>
