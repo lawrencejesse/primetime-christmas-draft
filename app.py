@@ -42,12 +42,13 @@ def init_db():
     conn.close()
 
 @app.route('/')
+@app.route('/index.html')
 def serve_index():
     return send_from_directory('.', 'draft-2026.html')
 
 @app.route('/<path:path>')
 def serve_static(path):
-    if path not in ('2025.html', 'index.html', 'draft-2026.html', 'draft-2026.css', 'draft-2026.js', 'night.js', 'colts-2026.js', 'attached_assets/prime-time-logo.webp', 'prime-time-christmas-draft-2025.html'):
+    if path not in ('2025.html', 'draft-2025.html', 'draft-2026.html', 'draft-2026.css', 'draft-2026.js', 'night.js', 'colts-2026.js', 'attached_assets/prime-time-logo.webp', 'prime-time-christmas-draft-2025.html'):
         return '', 404
     return send_from_directory('.', path)
 
