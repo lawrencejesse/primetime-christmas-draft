@@ -1,7 +1,7 @@
 import os
 import json
 from flask import Flask, send_from_directory, jsonify, request
-from night import night, initialize, host_key
+from night import night, initialize
 
 app = Flask(__name__, static_folder=None)
 
@@ -109,8 +109,6 @@ if __name__ == '__main__':
     initialize()
     if os.getenv("DATABASE_URL"):
         init_db()
-    if not os.getenv("DRAFT_HOST_KEY"):
-        print("Commissioner code", host_key, flush=True)
     if not os.getenv("DATABASE_URL"):
         import socket
         print("Laptop: http://localhost:5000", flush=True)

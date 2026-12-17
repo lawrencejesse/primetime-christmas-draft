@@ -50,9 +50,11 @@ function startNight() {
     }
 
     hostButton.onclick = () => {
-        if (state?.host) sessionStorage.removeItem('host2026');
+        if (!state) return;
+        if (state.host) sessionStorage.removeItem('host2026');
+        else if (!state.protected) sessionStorage.host2026 = 'commissioner';
         else {
-            const code = prompt('Commissioner code from the laptop server');
+            const code = prompt('Commissioner code');
             if (!code) return;
             sessionStorage.host2026 = code.trim();
         }

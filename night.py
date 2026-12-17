@@ -11,7 +11,7 @@ from flask import Blueprint, jsonify, request
 
 night = Blueprint("night", __name__)
 brands = "601 604 606 634 636 638 654 655 688".split()
-host_key = os.getenv("DRAFT_HOST_KEY") or secrets.token_urlsafe(16)
+host_key = os.getenv("DRAFT_HOST_KEY")
 
 
 def connect():
@@ -109,7 +109,7 @@ def change(s, data, host, player):
 @night.route("/api/night/2026", methods=["GET", "POST"])
 def snapshot():
     supplied = request.headers.get("X-Host", "")
-    host = secrets.compare_digest(supplied.encode(), host_key.encode())
+    host = secrets.compare_digest(supplied.encode(), (host_key or "commissioner").encode())
     if supplied and not host:
         return jsonify(error="Check the commissioner code."), 403
     key = request.headers.get("X-Player", "")
@@ -135,4 +135,4 @@ def snapshot():
                 return jsonify(error="Another change just landed. Please retry."), 409
             version += 1
         player = state.pop("keys").get(issued or key)
-        return jsonify(**state, version=version, host=host, player=player, key=issued)
+        return jsonify(**state, version=version, host=host, protected=bool(host_key), player=player, key=issued)
